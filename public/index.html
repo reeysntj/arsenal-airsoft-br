@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arsenal Airsoft BR — Multicam Tactical Catalog</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero-multicam">
+    <div class="hero-overlay">
+      <div class="container header-conteudo">
+        <div class="hero-texto">
+          <span class="tag-multicam">MULTICAM TACTICAL • BRASIL</span>
+          <h1>Arsenal Airsoft BR</h1>
+          <p>Catálogo interativo • Rossi, Krytac e VFC</p>
+        </div>
+
+        <div class="header-acoes">
+          <button id="btn-abrir-cadastro" class="btn-primario oculto">
+            + Novo Equipamento
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="secao-classes" id="abas-classe">
+      <button class="classe-pill ativa" data-classe="Todas">
+        <span class="classe-nome">Todas</span>
+        <span class="classe-sub">Arsenal completo</span>
+        <span class="classe-qtd" id="cls-Todas">0</span>
+      </button>
+      <button class="classe-pill" data-classe="Assault">
+        <span class="classe-nome">Assault</span>
+        <span class="classe-sub">AEG Curtos • LMG</span>
+        <span class="classe-qtd" id="cls-Assault">0</span>
+      </button>
+      <button class="classe-pill" data-classe="DMR">
+        <span class="classe-nome">DMR</span>
+        <span class="classe-sub">Fuzis Longos</span>
+        <span class="classe-qtd" id="cls-DMR">0</span>
+      </button>
+      <button class="classe-pill" data-classe="GBBR">
+        <span class="classe-nome">GBBR</span>
+        <span class="classe-sub">Fuzis a Gás</span>
+        <span class="classe-qtd" id="cls-GBBR">0</span>
+      </button>
+      <button class="classe-pill" data-classe="Sniper">
+        <span class="classe-nome">Sniper</span>
+        <span class="classe-sub">Ferrolho / Longo</span>
+        <span class="classe-qtd" id="cls-Sniper">0</span>
+      </button>
+      <button class="classe-pill" data-classe="Pistola">
+        <span class="classe-nome">Pistolas</span>
+        <span class="classe-sub">GBB • CO2 • AEP</span>
+        <span class="classe-qtd" id="cls-Pistola">0</span>
+      </button>
+      <button class="classe-pill" data-classe="Miras">
+        <span class="classe-nome">Miras</span>
+        <span class="classe-sub">Lunetas • Red Dot</span>
+        <span class="classe-qtd" id="cls-Miras">0</span>
+      </button>
+      <button class="classe-pill" data-classe="BBs">
+        <span class="classe-nome">BBs</span>
+        <span class="classe-sub">Esferas Plásticas</span>
+        <span class="classe-qtd" id="cls-BBs">0</span>
+      </button>
+      <button class="classe-pill" data-classe="Coletes">
+        <span class="classe-nome">Coletes</span>
+        <span class="classe-sub">Táticos • Plate</span>
+        <span class="classe-qtd" id="cls-Coletes">0</span>
+      </button>
+      <button class="classe-pill" data-classe="Acessório">
+        <span class="classe-nome">Acessórios</span>
+        <span class="classe-sub">Magazines • Capas • Etc</span>
+        <span class="classe-qtd" id="cls-Acessório">0</span>
+      </button>
+    </section>
+
+    <section class="painel-filtros">
+      <div class="abas-marca" id="abas-marca">
+        <button class="aba ativa" data-marca="Todas">Todas <span class="contador" id="cnt-Todas">0</span></button>
+        <button class="aba" data-marca="Rossi">Rossi <span class="contador" id="cnt-Rossi">0</span></button>
+        <button class="aba" data-marca="Krytac">Krytac <span class="contador" id="cnt-Krytac">0</span></button>
+        <button class="aba" data-marca="VFC">VFC <span class="contador" id="cnt-VFC">0</span></button>
+      </div>
+
+      <div class="controles-busca">
+        <div class="campo-busca-wrap">
+          <input
+            type="text"
+            id="campo-busca"
+            placeholder="Buscar modelo, linha (Neptune, Trident, Avalon, 1911...) ou fabricante"
+          />
+        </div>
+        <select id="filtro-ordem">
+          <option value="padrao">Ordenação padrão</option>
+          <option value="fps-desc">Maior FPS primeiro</option>
+          <option value="fps-asc">Menor FPS primeiro</option>
+          <option value="nome">Ordem alfabética (A-Z)</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="barra-status-lista">
+      <span id="texto-contagem">Carregando arsenal...</span>
+      <span class="dica-comparar">Passe o mouse nas imagens ou abra a ficha para inspecionar</span>
+    </div>
+
+    <section id="grade-equipamentos" class="grade"></section>
+  </main>
+
+  <div id="barra-comparacao" class="barra-comparacao oculto">
+    <div class="comparacao-info">
+      <strong id="comp-contador">0 modelos selecionados</strong>
+      <span id="comp-nomes"></span>
+    </div>
+    <div class="comparacao-acoes">
+      <button id="btn-limpar-comp" class="btn-secundario">Limpar</button>
+      <button id="btn-abrir-comp" class="btn-primario">Comparar Agora</button>
+    </div>
+  </div>
+
+  <div id="modal-ficha" class="modal oculto">
+    <div class="modal-conteudo modal-grande">
+      <button id="fechar-modal" class="btn-fechar">&times;</button>
+      <div id="modal-corpo"></div>
+    </div>
+  </div>
+
+  <div id="modal-comparacao" class="modal oculto">
+    <div class="modal-conteudo modal-grande">
+      <button id="fechar-comparacao" class="btn-fechar">&times;</button>
+      <span class="tag-multicam" style="margin-bottom:8px;">ANÁLISE TÁTICA</span>
+      <h2 class="titulo-modal">Comparativo de Equipamentos</h2>
+      <div id="corpo-comparacao"></div>
+    </div>
+  </div>
+
+  <div id="modal-cadastro" class="modal oculto">
+    <div class="modal-conteudo">
+      <button id="fechar-cadastro" class="btn-fechar">&times;</button>
+      <span class="tag-multicam" style="margin-bottom:8px;">NOVO REGISTRO</span>
+      <h2 class="titulo-modal">Cadastrar Equipamento</h2>
+
+      <form id="form-cadastro" class="form-tatico">
+        <div class="form-grid">
+          <label>
+            Marca *
+            <select name="marca" required>
+              <option value="Rossi">Rossi</option>
+              <option value="Krytac">Krytac</option>
+              <option value="VFC">VFC</option>
+            </select>
+          </label>
+
+          <label>
+            Classe *
+            <select name="classe" required>
+              <option value="Assault">Assault</option>
+              <option value="DMR">DMR</option>
+              <option value="GBBR">GBBR</option>
+              <option value="Sniper">Sniper</option>
+              <option value="Pistola">Pistola</option>
+              <option value="Miras">Miras</option>
+              <option value="BBs">BBs</option>
+              <option value="Coletes">Coletes</option>
+              <option value="Acessório">Acessório</option>
+            </select>
+          </label>
+
+          <label>
+            Linha
+            <input type="text" name="linha" placeholder="Ex: Neptune, Trident, Avalon" />
+          </label>
+
+          <label>
+            Nome do Modelo *
+            <input type="text" name="nome" required placeholder="Ex: Rossi Neptune 10&quot;" />
+          </label>
+        </div>
+
+        <div class="bloco-upload">
+          <label>
+            Enviar Foto do Computador (PNG, JPG ou WEBP)
+            <input type="file" id="cad-arquivo-foto" accept="image/png,image/jpeg,image/webp" />
+          </label>
+          <label>
+            Ou colar URL da página do produto / imagem
+            <input type="url" name="imagemUrl" placeholder="https://..." />
+          </label>
+          <img id="preview-cadastro" class="preview-img oculto" alt="Prévia da imagem" />
+        </div>
+
+        <h3 class="subtitulo-form">Especificações Técnicas</h3>
+        <div class="form-grid">
+          <label>Calibre <input type="text" name="calibre" value="6mm" /></label>
+          <label>Velocidade (FPS) <input type="text" name="velocidade_fps" placeholder="Ex: 380 - 400 FPS" /></label>
+          <label>Energia (Joules) <input type="text" name="energia_joules" placeholder="Ex: 1.49 J" /></label>
+          <label>Sistema <input type="text" name="sistema" placeholder="Ex: Elétrico (AEG)" /></label>
+          <label>Gearbox <input type="text" name="gearbox" placeholder="Ex: V2 c/ Gatilho Eletrônico" /></label>
+          <label>Hop-up <input type="text" name="hop_up" placeholder="Ex: Ajustável Rotativo" /></label>
+          <label>Material <input type="text" name="material" placeholder="Ex: Fibra de Nylon / Full Metal" /></label>
+          <label>Magazine <input type="text" name="capacidade_magazine" placeholder="Ex: Mid-Cap 120 BBs" /></label>
+          <label>Peso <input type="text" name="peso_g" placeholder="Ex: 2.350 g" /></label>
+          <label>Comprimento <input type="text" name="comprimento_mm" placeholder="Ex: 700 - 780 mm" /></label>
+          <label>Bateria Recomendada <input type="text" name="bateria_recomendada" placeholder="Ex: LiPo 11.1V" /></label>
+        </div>
+
+        <div class="form-rodape">
+          <span id="msg-cadastro" class="msg-status"></span>
+          <button type="submit" class="btn-primario">Salvar no Catálogo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
