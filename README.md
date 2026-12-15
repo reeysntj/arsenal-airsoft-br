@@ -10,7 +10,7 @@ Aplicação web de consulta de catálogo de airsoft, desenvolvida com Node.js, E
 ## Desenvolvimento local
 
 ```sh
-git clone https://github.com/reeysntj/arsenal-airsoft-br.git
+git clone https://github.com/werleyalmeida/arsenal-airsoft-br.git
 cd arsenal-airsoft-br
 npm ci
 npm start
