@@ -5,7 +5,8 @@ const fs = require('fs');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const ENABLE_ADMIN = process.env.ENABLE_ADMIN !== 'false';
+// Public deployments are read-only. Local administration requires explicit opt-in.
+const ENABLE_ADMIN = process.env.NODE_ENV !== 'production' && process.env.ENABLE_ADMIN === 'true';
 
 const DATA_FILE = path.join(__dirname, 'data', 'equipamentos.json');
 const IMAGES_DIR = path.join(__dirname, 'public', 'images', 'equipamentos');
@@ -14,6 +15,13 @@ const MODELS_DIR = path.join(__dirname, 'public', 'models');
 fs.mkdirSync(IMAGES_DIR, { recursive: true });
 fs.mkdirSync(MODELS_DIR, { recursive: true });
 
+app.disable('x-powered-by');
+app.use('/api', (req, res, next) => {
+  if (!ENABLE_ADMIN && !['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
+    return res.status(403).json({ erro: 'Modo administrativo desativado.' });
+  }
+  next();
+});
 app.use(express.json({ limit: '15mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -353,6 +361,11 @@ app.post('/api/equipamentos/:id/imagem', async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`Servidor rodando em http://localhost:${PORT}`);
-});
+if (require.main === module) {
+  const host = ENABLE_ADMIN ? '127.0.0.1' : '0.0.0.0';
+  app.listen(PORT, host, () => {
+    console.log(`Servidor rodando em http://${host}:${PORT}`);
+  });
+}
+
+module.exports = app;
